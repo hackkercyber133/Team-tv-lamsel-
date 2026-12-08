@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (newData.isString() && newData.val().toLowerCase() === 'lamsel2026'))"
+      }
+    },
+    "team": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+    },
+    "history": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+workflows:
+  android:
+    name: TEAM TV LAMSEL APK
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Buat folder Android
+        script: flutter create --platforms=android --org com.adyafriansyah --project-name teamtvlamsel .
+      - name: Pasang package
+        script: flutter pub add firebase_core firebase_auth firebase_database geolocator geocoding:^3.0.0 battery_plus http flutter_map latlong2 permission_handler flutter_background_service
+      - name: Atur izin Android
+        script: python3 setup_android.py
+      - name: Pasang logo aplikasi
+        script: |
+          flutter pub add dev:flutter_launcher_icons
+          dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
+      - name: Build APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
